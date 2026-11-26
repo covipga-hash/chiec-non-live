@@ -1807,12 +1807,8 @@
     timers.autoSpinTimeout = setTimeout(() => {
       if (state.mode !== 'live' || state.isPaused || state.gameEnded) return;
       if (state.isSpinning || (state.activeVote && !state.activeVote.resolved)) return;
-      // Chưa nối live thì CHỜ, hẹn lại sau 5s (không quay khi không có người
-      // chơi — tránh đốt cụm từ lúc OBS mở sớm). Nối live xong tự quay ngay.
-      if (!state.liveConnected) {
-        scheduleAutoSpin(5000);
-        return;
-      }
+      // Tự quay KỂ CẢ khi chưa nối live (Cơ 27/11 ~01:38: mở link lúc chưa
+      // live vẫn phải tự quay, không bấm tay). Nối live xong vote thật tiếp quản.
       spinWheel();
     }, typeof delayMs === 'number' ? delayMs : AUTO_SPIN_DELAY_MS);
   }
