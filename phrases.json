@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "phrase": "UỐNG NƯỚC NHỚ NGUỒN",
+    "topic": "Thành ngữ",
+    "hint": "Lòng biết ơn những người đã tạo dựng thành quả cho mình"
+  },
+  {
+    "id": 2,
+    "phrase": "ĂN QUẢ NHỚ KẺ TRỒNG CÂY",
+    "topic": "Thành ngữ",
+    "hint": "Nhắc nhở biết ơn công lao của người đi trước"
+  },
+  {
+    "id": 3,
+    "phrase": "CÓ CÔNG MÀI SẮT CÓ NGÀY NÊN KIM",
+    "topic": "Thành ngữ",
+    "hint": "Kiên trì bền bỉ rèn luyện ắt sẽ đạt thành công"
+  },
+  {
+    "id": 4,
+    "phrase": "GẦN MỰC THÌ ĐEN GẦN ĐÈN THÌ RẠNG",
+    "topic": "Thành ngữ",
+    "hint": "Môi trường sống ảnh hưởng rất lớn tới con người"
+  },
+  {
+    "id": 5,
+    "phrase": "LÁ LÀNH ĐÙM LÁ RÁCH",
+    "topic": "Thành ngữ",
+    "hint": "Tinh thần tương thân tương ái giúp đỡ lúc khó khăn"
+  },
+  {
+    "id": 6,
+    "phrase": "ĐI MỘT NGÀY ĐÀNG HỌC MỘT SÀNG KHÔN",
+    "topic": "Thành ngữ",
+    "hint": "Đi nhiều nơi tiếp xúc nhiều giúp mở mang kiến thức"
+  },
+  {
+    "id": 7,
+    "phrase": "VỊNH HẠ LONG",
+    "topic": "Địa danh Việt Nam",
+    "hint": "Di sản thiên nhiên thế giới nổi tiếng ở Quảng Ninh"
+  },
+  {
+    "id": 8,
+    "phrase": "PHỐ CỔ HỘI AN",
+    "topic": "Địa danh Việt Nam",
+    "hint": "Đô thị cổ lung linh đèn lồng tại tỉnh Quảng Nam"
+  },
+  {
+    "id": 9,
+    "phrase": "HỒ HOÀN KIẾM",
+    "topic": "Địa danh Việt Nam",
+    "hint": "Biểu tượng lịch sử gắn với Tháp Rùa giữa lòng Hà Nội"
+  },
+  {
+    "id": 10,
+    "phrase": "CỐ ĐÔ HUẾ",
+    "topic": "Địa danh Việt Nam",
+    "hint": "Kinh thành triều Nguyễn bên dòng sông Hương thơ mộng"
+  },
+  {
+    "id": 11,
+    "phrase": "ĐỘNG PHONG NHA",
+    "topic": "Địa danh Việt Nam",
+    "hint": "Kỳ quan hang động sông ngầm nổi tiếng ở Quảng Bình"
+  },
+  {
+    "id": 12,
+    "phrase": "ĐẢO PHÚ QUỐC",
+    "topic": "Địa danh Việt Nam",
+    "hint": "Hòn đảo ngọc lớn nhất Việt Nam thuộc tỉnh Kiên Giang"
+  },
+  {
+    "id": 13,
+    "phrase": "TIẾN QUÂN CA",
+    "topic": "Bài hát",
+    "hint": "Quốc ca hào hùng của Việt Nam do nhạc sĩ Văn Cao sáng tác"
+  },
+  {
+    "id": 14,
+    "phrase": "CHIẾC KHĂN PIÊU",
+    "topic": "Bài hát",
+    "hint": "Ca khúc mang âm hưởng núi rừng Tây Bắc của Doãn Nho"
+  },
+  {
+    "id": 15,
+    "phrase": "NHẬT KÝ CỦA MẸ",
+    "topic": "Bài hát",
+    "hint": "Bản ballad xúc động về tình mẫu tử của Nguyễn Văn Chung"
+  },
+  {
+    "id": 16,
+    "phrase": "BỐN CHỮ LẮM",
+    "topic": "Bài hát",
+    "hint": "Bản hit rộn ràng giai điệu dân gian đương đại của Trúc Nhân"
+  },
+  {
+    "id": 17,
+    "phrase": "EM GÁI MƯA",
+    "topic": "Bài hát",
+    "hint": "Bản ballad đình đám gắn liền với giọng hát Hương Tràm"
+  },
+  {
+    "id": 18,
+    "phrase": "ĐỂ MỊ NÓI CHO MÀ NGHE",
+    "topic": "Bài hát",
+    "hint": "Ca khúc sôi động lấy cảm hứng từ tác phẩm Vợ Chồng A Phủ"
+  },
+  {
+    "id": 19,
+    "phrase": "MẮT BIẾC",
+    "topic": "Phim",
+    "hint": "Phim tình cảm chuyển thể từ truyện dài của Nguyễn Nhật Ánh"
+  },
+  {
+    "id": 20,
+    "phrase": "ĐẤT RỪNG PHƯƠNG NAM",
+    "topic": "Phim",
+    "hint": "Hành trình tìm cha của cậu bé An ở miền Tây Nam Bộ"
+  },
+  {
+    "id": 21,
+    "phrase": "BỐ GIÀ",
+    "topic": "Phim",
+    "hint": "Phim gia đình cảm động về tình cha con nơi xóm lao động"
+  },
+  {
+    "id": 22,
+    "phrase": "NHÀ BÀ NỮ",
+    "topic": "Phim",
+    "hint": "Phim tâm lý gia đình từng lập kỷ lục phòng vé dịp Tết"
+  },
+  {
+    "id": 23,
+    "phrase": "TÔI THẤY HOA VÀNG TRÊN CỎ XANH",
+    "topic": "Phim",
+    "hint": "Phim tuổi thơ êm đềm lấy bối cảnh vùng quê Phú Yên"
+  },
+  {
+    "id": 24,
+    "phrase": "HAI PHƯỢNG",
+    "topic": "Phim",
+    "hint": "Phim hành động võ thuật kể về hành trình giải cứu con gái"
+  },
+  {
+    "id": 25,
+    "phrase": "PHỞ BÒ HÀ NỘI",
+    "topic": "Ẩm thực",
+    "hint": "Món nước truyền thống nổi tiếng với nước dùng thanh ngọt"
+  },
+  {
+    "id": 26,
+    "phrase": "BÚN CHẢ",
+    "topic": "Ẩm thực",
+    "hint": "Đặc sản thủ đô gồm thịt nướng thơm lừng ăn kèm bún tươi"
+  },
+  {
+    "id": 27,
+    "phrase": "BÁNH MÌ SÀI GÒN",
+    "topic": "Ẩm thực",
+    "hint": "Món ăn đường phố giòn rụm nổi tiếng khắp thế giới"
+  },
+  {
+    "id": 28,
+    "phrase": "CƠM TẤM SƯỜN BÌ CHẢ",
+    "topic": "Ẩm thực",
+    "hint": "Món ăn sáng quen thuộc đậm đà của người miền Nam"
+  },
+  {
+    "id": 29,
+    "phrase": "BÚN BÒ HUẾ",
+    "topic": "Ẩm thực",
+    "hint": "Món bún cay nồng đậm đà hương vị sả ruốc vùng cố đô"
+  },
+  {
+    "id": 30,
+    "phrase": "CHẢ CÁ LÃ VỌNG",
+    "topic": "Ẩm thực",
+    "hint": "Món cá tẩm nghệ rán thơm ăn cùng thì là và mắm tôm"
+  },
+  {
+    "id": 31,
+    "phrase": "HỒ CHÍ MINH",
+    "topic": "Danh nhân",
+    "hint": "Vị lãnh tụ kính yêu khai sinh nước Việt Nam hiện đại"
+  },
+  {
+    "id": 32,
+    "phrase": "TRẦN HƯNG ĐẠO",
+    "topic": "Danh nhân",
+    "hint": "Vị Quốc công Tiết chế ba lần đánh tan quân Nguyên Mông"
+  },
+  {
+    "id": 33,
+    "phrase": "NGUYỄN DU",
+    "topic": "Danh nhân",
+    "hint": "Đại thi hào dân tộc tác giả kiệt tác Truyện Kiều"
+  },
+  {
+    "id": 34,
+    "phrase": "HAI BÀ TRƯNG",
+    "topic": "Danh nhân",
+    "hint": "Hai nữ anh hùng phất cờ khởi nghĩa chống quân Đông Hán"
+  },
+  {
+    "id": 35,
+    "phrase": "VÕ NGUYÊN GIÁP",
+    "topic": "Danh nhân",
+    "hint": "Vị Đại tướng huyền thoại gắn với chiến thắng Điện Biên Phủ"
+  },
+  {
+    "id": 36,
+    "phrase": "NGUYỄN TRÃI",
+    "topic": "Danh nhân",
+    "hint": "Anh hùng dân tộc danh nhân văn hóa tác giả Bình Ngô Đại Cáo"
+  }
+]

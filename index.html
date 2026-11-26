@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiếc Nón Kỳ Diệu — TikTok Live Game</title>
+  <meta name="description" content="Trò chơi tương tác TikTok Live Chiếc Nón Kỳ Diệu (1080x1920) — Quay nón và bình chọn A, B, C, D trực tiếp." />
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- 1080x1920 (9:16) Vertical Broadcast Stage -->
+    <div id="stage-viewport" class="stage-viewport">
+      <main id="stage" class="stage" aria-label="Sân khấu Chiếc Nón Kỳ Diệu">
+        <!-- Confetti Layer -->
+        <canvas id="confetti-canvas" width="1080" height="1920" aria-hidden="true"></canvas>
+
+        <!-- Header Bar -->
+        <header class="stage-header">
+          <div class="brand-group">
+            <div class="brand-emblem" aria-hidden="true">★</div>
+            <div>
+              <h1 class="brand-title">CHIẾC NÓN KỲ DIỆU</h1>
+              <div class="brand-sub">
+                <span id="mode-badge" class="pill pill-demo">DEMO</span>
+                <span id="round-counter" class="pill pill-round">VÒNG 1 / 36</span>
+                <span id="likes-pill" class="pill pill-likes" title="Lượt thích TikTok">♥ <span id="likes-count">0</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-stats">
+            <div class="hud-card hud-points">
+              <span class="hud-label">ĐIỂM VÒNG</span>
+              <span id="round-points" class="hud-value">0</span>
+            </div>
+            <div class="hud-card hud-timer" id="turn-timer-card">
+              <span class="hud-label">THỜI GIAN</span>
+              <span id="turn-timer" class="hud-value">45s</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Orange Announcement Banner -->
+        <section id="status-banner" class="status-banner" role="status" aria-live="polite">
+          <span id="status-text">Nhấn QUAY (Q) để bắt đầu vòng 1 — Comment A, B, C hoặc D để chơi!</span>
+        </section>
+
+        <!-- Phrase Board Section -->
+        <section class="phrase-section" aria-label="Bảng chữ cụm từ">
+          <div class="phrase-meta">
+            <span id="topic-chip" class="topic-chip">THÀNH NGỮ</span>
+            <p id="phrase-hint" class="phrase-hint">Gợi ý đang tải...</p>
+          </div>
+          <div id="phrase-board" class="phrase-board" aria-label="Các ô chữ"></div>
+        </section>
+
+        <!-- Middle Interactive Row: Wheel + ABCD Voting -->
+        <section class="play-row">
+          <!-- Wheel Panel -->
+          <div class="wheel-panel">
+            <div class="wheel-wrapper">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <canvas id="wheel-canvas" width="460" height="460" aria-label="Vòng quay Chiếc Nón Kỳ Diệu"></canvas>
+              <button id="wheel-center-btn" class="wheel-center-btn" type="button" title="Quay nón (Q)">
+                <span id="wheel-center-label">QUAY</span>
+              </button>
+            </div>
+            <div class="wheel-readout">
+              <span class="wheel-readout-label">Ô ĐANG CHỌN:</span>
+              <span id="wheel-result-badge" class="wheel-result-badge">SẴN SÀNG</span>
+            </div>
+          </div>
+
+          <!-- ABCD Voting Panel -->
+          <div id="vote-panel" class="vote-panel" aria-label="Bảng bình chọn A B C D">
+            <div class="vote-header">
+              <div>
+                <div id="vote-title" class="vote-title">BÌNH CHỌN A / B / C / D</div>
+                <div id="vote-subtitle" class="vote-subtitle">Quay nón để mở câu hỏi bình chọn</div>
+              </div>
+              <div id="vote-timer-badge" class="vote-timer-badge hidden">
+                <span id="vote-countdown">10</span>s
+              </div>
+            </div>
+
+            <div class="vote-progress-track">
+              <div id="vote-progress-fill" class="vote-progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <div id="vote-options" class="vote-options">
+              <div class="vote-idle-card">
+                <div class="vote-idle-title">CÁCH THAM GIA</div>
+                <ul class="vote-idle-list">
+                  <li><span class="mini-badge badge-A">A</span> <span class="mini-badge badge-B">B</span> <span class="mini-badge badge-C">C</span> <span class="mini-badge badge-D">D</span> Bình luận chữ cái đáp án để bình chọn</li>
+                  <li>Mỗi lượt bình chọn kéo dài <strong>10 giây</strong></li>
+                  <li>Đoán đúng chữ cái: <strong>Ô điểm × số chữ mở</strong></li>
+                  <li>Đoán đúng cả cụm từ: <strong>+500 điểm ảo</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="vote-footer" class="vote-footer">
+              <span id="vote-total-count">0 lượt chọn</span>
+              <span id="vote-reward-tag" class="vote-reward-tag">Điểm ảo giải trí</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Leaderboard Section: Prominent Top 3 + Top 5 List -->
+        <section class="leaderboard-section" aria-label="Bảng xếp hạng">
+          <div class="section-head">
+            <h2 class="section-title">🏆 BẢNG XẾP HẠNG (ĐIỂM ẢO)</h2>
+            <span id="player-count-badge" class="section-sub">0 người chơi</span>
+          </div>
+
+          <div id="top3-podium" class="top3-podium" aria-label="Top 3 dẫn đầu">
+            <div class="podium-card rank-2" data-rank="2">
+              <div class="podium-medal">🥈 #2</div>
+              <div class="podium-name">—</div>
+              <div class="podium-score">0 đ</div>
+            </div>
+            <div class="podium-card rank-1" data-rank="1">
+              <div class="podium-medal">👑 #1</div>
+              <div class="podium-name">—</div>
+              <div class="podium-score">0 đ</div>
+            </div>
+            <div class="podium-card rank-3" data-rank="3">
+              <div class="podium-medal">🥉 #3</div>
+              <div class="podium-name">—</div>
+              <div class="podium-score">0 đ</div>
+            </div>
+          </div>
+
+          <ol id="top5-list" class="top5-list" aria-label="Top 5 người chơi"></ol>
+        </section>
+
+        <!-- Live Comment Feed -->
+        <section class="comments-section" aria-label="Bình luận trực tiếp">
+          <div class="section-head">
+            <h2 class="section-title">💬 BÌNH LUẬN TRỰC TIẾP</h2>
+            <span class="section-sub">Comment A / B / C / D để bình chọn</span>
+          </div>
+          <div id="comment-feed" class="comment-feed" role="log" aria-live="polite"></div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="stage-overlay hidden" role="dialog" aria-label="Trò chơi đang tạm dừng">
+          <div class="overlay-card">
+            <div class="overlay-icon">⏸</div>
+            <h2 class="overlay-title">ĐANG TẠM DỪNG</h2>
+            <p class="overlay-desc">Nhấn "Tiếp tục" ở thanh điều khiển để chơi tiếp.</p>
+          </div>
+        </div>
+
+        <!-- End Screen Overlay (after all 36 phrases) -->
+        <div id="end-screen" class="stage-overlay hidden" role="dialog" aria-label="Tổng kết trò chơi">
+          <div class="overlay-card end-card">
+            <div class="overlay-icon">🏆</div>
+            <h2 class="overlay-title">KẾT THÚC 36 VÒNG CHƠI!</h2>
+            <p class="overlay-desc">Chúc mừng Top 3 người chơi xuất sắc nhất (Điểm ảo giải trí)</p>
+            <div id="end-top3" class="end-top3"></div>
+            <button id="btn-play-again" class="end-replay-btn" type="button">🔄 Chơi lại từ đầu</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Host Controls Bar (hidden when ?clean=1) -->
+    <aside id="host-controls" class="host-controls" aria-label="Bảng điều khiển Host">
+      <div class="controls-row controls-actions">
+        <button id="btn-spin" class="ctrl-btn ctrl-primary" type="button">🎡 Quay (Q)</button>
+        <button id="btn-guess" class="ctrl-btn ctrl-accent" type="button">🔤 Đoán chữ (G)</button>
+        <button id="btn-vowel" class="ctrl-btn ctrl-vowel" type="button">💎 Mua nguyên âm (V)</button>
+        <button id="btn-phrase" class="ctrl-btn ctrl-phrase" type="button">✨ Đoán cả cụm (P)</button>
+        <button id="btn-next" class="ctrl-btn" type="button">⏭ Cụm tiếp (N)</button>
+        <button id="btn-pause" class="ctrl-btn" type="button">⏸ Tạm dừng</button>
+        <button id="btn-reset" class="ctrl-btn ctrl-danger" type="button">🔄 Đặt lại</button>
+      </div>
+
+      <div class="controls-row controls-config">
+        <label class="ctrl-field">
+          <span>Giây/lượt</span>
+          <input id="turn-seconds" type="number" min="5" max="120" value="45" />
+        </label>
+
+        <label class="ctrl-field">
+          <span>Chế độ</span>
+          <select id="mode-select">
+            <option value="demo" selected>Demo (Bot tự động)</option>
+            <option value="live">Live (TikTok)</option>
+          </select>
+        </label>
+
+        <div class="ctrl-live-group">
+          <input id="tiktok-username" type="text" placeholder="@tiktok_username" aria-label="Tên tài khoản TikTok" />
+          <button id="btn-connect-live" class="ctrl-btn ctrl-live" type="button">📡 Kết nối Live</button>
+          <span id="live-status" class="live-status">Chưa kết nối</span>
+        </div>
+
+        <div class="ctrl-tts-group">
+          <button id="btn-tts-toggle" class="ctrl-btn ctrl-tts active" type="button" aria-pressed="true">🔊 Đọc: BẬT</button>
+          <button id="btn-tts-repeat" class="ctrl-btn" type="button">🔁 Đọc lại (S)</button>
+        </div>
+      </div>
+
+      <div class="controls-row controls-test">
+        <span class="ctrl-test-label">💬 Giả lập bình luận:</span>
+        <input id="test-user" type="text" placeholder="Tên người xem" value="Khán giả 1" aria-label="Tên người xem thử" />
+        <input id="test-text" type="text" placeholder="Nhập A, B, C, D hoặc cụm từ..." aria-label="Nội dung bình luận thử" />
+        <button id="btn-test-send" class="ctrl-btn ctrl-primary" type="button">Gửi</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@ably/pubsub-device@3.2.0/dist/cdn/ably.min.js"></script>
+  <script src="ably-config.js"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
