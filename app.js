@@ -560,10 +560,56 @@
         if (viVoice) utter.voice = viVoice;
       }
 
+      setAudioSessionPlayback(); // Giữ kênh 'playback' mỗi lần đọc (iOS 17+).
       window.speechSynthesis.speak(utter);
     } catch (_) {
       // Never crash when speechSynthesis is unavailable or throws
     }
+  }
+
+  // ─── Mở khóa âm thanh iOS (Cơ 27/11 ~02:06: iPhone live không nghe tiếng) ───
+  // iOS: (1) giọng MC (speechSynthesis) đi qua kênh chuông nên công tắc im lặng
+  // bật là mất tiếng ngay tại nguồn; (2) iOS đòi chạm vào trang 1 lần mới cho
+  // phát tiếng (game giờ tự quay nên có thể chưa ai chạm vào trang).
+  function setAudioSessionPlayback() {
+    try {
+      const nav = typeof navigator !== 'undefined' ? navigator : null;
+      if (nav && nav.audioSession && nav.audioSession.type !== 'playback') {
+        nav.audioSession.type = 'playback';
+      }
+    } catch (_) { /* iOS cũ / trình duyệt không hỗ trợ audioSession: bỏ qua */ }
+  }
+
+  function primeSpeechSynthesis() {
+    try {
+      const ss = typeof window !== 'undefined' ? window.speechSynthesis : null;
+      if (!ss || typeof ss.speak !== 'function') return;
+      const UtteranceCtor = window.SpeechSynthesisUtterance || global.SpeechSynthesisUtterance;
+      if (typeof UtteranceCtor !== 'function') return;
+      const u = new UtteranceCtor('.');
+      u.lang = 'vi-VN';
+      u.volume = 0; // Mồi im lặng: chỉ để iOS mở khóa TTS, không phát ra tiếng.
+      ss.speak(u);
+    } catch (_) { /* bỏ qua */ }
+  }
+
+  function setupIosAudioUnlock() {
+    setAudioSessionPlayback(); // Đặt sớm: đổi kênh âm thanh ngay khi tải trang.
+    try {
+      if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+      let unlocked = false;
+      const onFirstGesture = () => {
+        if (unlocked) return;
+        unlocked = true;
+        state.iosAudioUnlocked = true;
+        setAudioSessionPlayback();
+        primeSpeechSynthesis();
+      };
+      // Chạm/click đầu tiên vào bất cứ đâu trên trang (chỉ 1 lần).
+      window.addEventListener('pointerdown', onFirstGesture, { once: true, capture: true });
+      window.addEventListener('touchstart', onFirstGesture, { once: true, capture: true });
+      window.addEventListener('click', onFirstGesture, { once: true, capture: true });
+    } catch (_) { /* bỏ qua */ }
   }
 
   function toggleTts(forceValue) {
@@ -2281,6 +2327,7 @@
     applyCleanMode();
     fitStageToViewport();
     bindEvents();
+    setupIosAudioUnlock(); // Mở khóa âm thanh iOS (Cơ 27/11 ~02:06).
 
     // ?live=<username>: tự chuyển sang Live + nối Ably (link OBS dùng param này).
     const liveParam = urlParams.get('live');
