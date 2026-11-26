@@ -230,6 +230,9 @@
   const POINTER_ANGLE = -Math.PI / 2; // Top of the wheel (12 o'clock)
   const SPIN_DURATION_MS = 4500;
   const VOTE_DURATION_SEC = 10;
+  // VÒNG QUAY TỰ ĐỘNG (Cơ 27/11): không cần Host bấm Quay — vòng tự quay
+  // khi tới lượt quay (sau khi chốt vote, hết lượt, sang vòng mới, lúc mở game).
+  const AUTO_SPIN_DELAY_MS = 2800;
   const VOWEL_COST = 100;
   const PHRASE_BONUS = 500;
   const GUESS_CONSONANT_VALUE = 100;
@@ -450,7 +453,8 @@
     demoIdleTimeout: null,
     demoBotVoteInterval: null,
     demoChatterInterval: null,
-    voteCloseTimeout: null
+    voteCloseTimeout: null,
+    autoSpinTimeout: null
   };
 
   // DOM refs (initialized in cacheDom)
@@ -819,6 +823,7 @@
     if (state.activeVote && !state.activeVote.resolved) return false;
 
     clearDemoIdleTimer();
+    clearAutoSpinTimer();
     clearTimeout(timers.voteCloseTimeout);
 
     state.started = true;
@@ -1668,7 +1673,7 @@
     if (dom.wheelResultBadge) dom.wheelResultBadge.textContent = 'SẴN SÀNG';
 
     const p = getCurrentPhrase();
-    setBanner(`🎯 Vòng ${state.roundIndex + 1} — Chủ đề: ${p.topic}! Nhấn QUAY (Q) để chơi!`, null);
+    setBanner(`🎯 Vòng ${state.roundIndex + 1} — Chủ đề: ${p.topic}! Vòng quay sẽ tự quay!`, null);
     speak(`Vòng ${state.roundIndex + 1}. Chủ đề: ${p.topic}. Gợi ý: ${p.hint}`);
 
     updateHud();
@@ -1749,7 +1754,7 @@
 
     const p = getCurrentPhrase();
     if (p) {
-      setBanner(`Nhấn QUAY (Q) để bắt đầu vòng 1 — Chủ đề: ${p.topic}!`, null);
+      setBanner(`Vòng 1 — Chủ đề: ${p.topic}! Vòng quay sẽ tự quay, không cần bấm!`, null);
       speak(`Vòng 1. Chủ đề: ${p.topic}. Gợi ý: ${p.hint}`);
     }
     updateHud();
@@ -1757,6 +1762,9 @@
     if (state.mode === 'demo') {
       startDemoChatter();
       scheduleDemoIdleAction(2800);
+    } else if (state.mode === 'live') {
+      // Đặt lại xong: vòng đầu tự quay (Cơ 27/11).
+      scheduleAutoSpin(3000);
     }
   }
 
@@ -1775,6 +1783,8 @@
     timers.demoIdleTimeout = null;
     clearTimeout(timers.voteCloseTimeout);
     timers.voteCloseTimeout = null;
+    clearTimeout(timers.autoSpinTimeout);
+    timers.autoSpinTimeout = null;
   }
 
   // ─── Demo Mode (Bots & Auto-Play) ───
@@ -1782,6 +1792,23 @@
   function clearDemoIdleTimer() {
     clearTimeout(timers.demoIdleTimeout);
     timers.demoIdleTimeout = null;
+  }
+
+  function clearAutoSpinTimer() {
+    clearTimeout(timers.autoSpinTimeout);
+    timers.autoSpinTimeout = null;
+  }
+
+  // Vòng quay TỰ ĐỘNG ở chế độ Live (Cơ 27/11): hẹn giờ rồi gọi spinWheel(),
+  // game tự chạy, Host không cần bấm Quay. (Demo đã tự quay qua scheduleDemoIdleAction.)
+  function scheduleAutoSpin(delayMs) {
+    clearAutoSpinTimer();
+    if (state.mode !== 'live' || state.isPaused || state.gameEnded) return;
+    timers.autoSpinTimeout = setTimeout(() => {
+      if (state.mode !== 'live' || state.isPaused || state.gameEnded) return;
+      if (state.isSpinning || (state.activeVote && !state.activeVote.resolved)) return;
+      spinWheel();
+    }, typeof delayMs === 'number' ? delayMs : AUTO_SPIN_DELAY_MS);
   }
 
   function setMode(newMode) {
@@ -1799,6 +1826,8 @@
         scheduleDemoIdleAction(2400);
       }
     }
+    // Chuyển sang Live giữa game: tự quay tiếp nếu đã có cụm từ (Cơ 27/11).
+    if (state.mode === 'live' && state.phrases.length > 0) scheduleAutoSpin(2400);
     updateHud();
   }
 
@@ -1852,7 +1881,13 @@
 
   function scheduleDemoIdleAction(delayMs) {
     clearDemoIdleTimer();
-    if (state.mode !== 'demo' || state.isPaused || state.gameEnded) return;
+    // Live mode: các điểm chờ này (sau vote, hết lượt, sang vòng...) tự quay
+    // vòng thay vì chờ Host bấm Quay (Cơ 27/11). Demo giữ nguyên hành vi cũ.
+    if (state.mode !== 'demo') {
+      scheduleAutoSpin(delayMs);
+      return;
+    }
+    if (state.isPaused || state.gameEnded) return;
 
     timers.demoIdleTimeout = setTimeout(() => {
       if (state.mode !== 'demo' || state.isPaused || state.gameEnded) return;
@@ -2264,7 +2299,7 @@
 
     const first = getCurrentPhrase();
     if (first) {
-      setBanner(`Nhấn QUAY (Q) để bắt đầu vòng 1 — Chủ đề: ${first.topic}!`, null);
+      setBanner(`Vòng 1 — Chủ đề: ${first.topic}! Vòng quay sẽ tự quay, không cần bấm!`, null);
       speak(`Vòng 1. Chủ đề: ${first.topic}. Gợi ý: ${first.hint}`);
     }
 
@@ -2273,6 +2308,8 @@
       startDemoChatter();
       scheduleDemoIdleAction(2600);
     }
+    // Live mode: vòng đầu tiên tự quay sau khi mở game (Cơ 27/11).
+    if (state.mode === 'live') scheduleAutoSpin(3000);
   }
 
   // Expose public API for testing & debugging
